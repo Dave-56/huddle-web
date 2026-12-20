@@ -93,7 +93,7 @@ export default function Home(){
  <section id="faq" className="wrap faq"><h2>Questions?</h2><div>{faq.map(([q,a])=><details key={q}><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}</div></section>
  <section id="waitlist" className="wrap final"><SignUp/></section>
  <footer className="wrap"><Brand/><span>© 2026 Huddle</span><a href="/privacy.html">Privacy</a></footer>
- <p className="legal wrap">Huddle is an independent product. It is not affiliated with or endorsed by OpenAI, Anthropic or Apple. ChatGPT, Claude, Claude Code and Mac are trademarks of their owners.</p>
+ <p className="legal wrap">Huddle is made by <a href="https://uselayer.sh">Layer</a>, an independent studio. It is not affiliated with or endorsed by OpenAI, Anthropic or Apple. ChatGPT, Claude, Claude Code and Mac are trademarks of their owners.</p>
  <dialog ref={dialog} aria-label="Join the Huddle waitlist" onClick={(e)=>{if(e.target===dialog.current)dialog.current?.close()}}><div><button aria-label="Close" className="close" onClick={()=>dialog.current?.close()}><X size={20}/></button><SignUp compact/></div></dialog>
  </main>
 }
