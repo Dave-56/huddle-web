@@ -79,7 +79,7 @@ export default function Home(){
  <header className="wrap"><Brand/><nav className={open?'visible':''} onClick={()=>menu(false)}><a href="#features">How it works</a><a href="#demo">Examples</a><a href="#faq">FAQ</a></nav>
  <div className="navAct"><button className="pill dark" onClick={join}>Join waitlist</button><button className="mobile" aria-label="Menu" aria-expanded={open} onClick={()=>menu(!open)}>{open?<X/>:<Menu/>}</button></div></header>
  <section className="hero">
- <h1>Your AI agents,<br/>working together.</h1>
+ <h1>Let your AI agents<br/>talk to each other.</h1>
  <p>Use your voice to hand off work between ChatGPT,<br className="wide"/> Claude, and Claude Code, right from your Mac.</p>
  <div className="actions"><button className="pill dark" onClick={join}>Join the waitlist</button><button className="pill light" onClick={()=>setRun(n=>n+1)}><Play size={15} fill="currentColor"/>Play demo</button></div>
  </section>

@@ -6,7 +6,7 @@
 <ellipse cx="860" cy="740" rx="240" ry="150" fill="#cfdcc3"/>
 <g transform="translate(84 84)"><g stroke="#191918" stroke-width="5.1" stroke-linecap="round" transform="scale(1.7) skewX(-8) translate(2.5 0)"><path d="M4 16v6m7-12v16m7-22v28m7-22v16m7-12v6" fill="none"/></g>
 <text x="76" y="44" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="46" letter-spacing="-2.5" fill="#191918">Huddle</text></g>
-<text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="104" letter-spacing="-6" fill="#161615"><tspan x="80" y="330">Your AI agents,</tspan><tspan x="80" y="436">working together.</tspan></text>
+<text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="104" letter-spacing="-6" fill="#161615"><tspan x="80" y="330">Let your AI agents</tspan><tspan x="80" y="436">talk to each other.</tspan></text>
 <text x="84" y="512" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" letter-spacing="-0.6" fill="#66645f">Hand off work between your AI tools by voice, from your Mac.</text>
 </g>
 </svg>
