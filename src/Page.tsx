@@ -1,6 +1,9 @@
 import {useEffect,useRef,useState} from 'react'
 import {Play,Pause,Plus,X,Wifi,Search,Mic,Check,RotateCcw,Menu,Option,CornerDownLeft,MessageCircle,MessagesSquare,Terminal} from 'lucide-react'
 
+// Where "Download" goes. There is no packaged app to download yet, so it is the install steps on GitHub;
+// when a release with the .dmg exists, point this at https://github.com/Dave-56/huddle/releases/latest
+const DOWNLOAD='https://github.com/Dave-56/huddle#install'
 // Waitlist signups go straight from the browser to a Loops form (no server code).
 // Set VITE_LOOPS_FORM_ID in .env.local and in the Vercel project settings.
 const LOOPS_FORM_ID=(import.meta.env.VITE_LOOPS_FORM_ID as string|undefined)?.trim()||''
@@ -65,9 +68,9 @@ function SignUp({compact=false}:{compact?:boolean}){
   const j=await r.json().catch(()=>null) as {success?:boolean}|null
   change(r.ok&&j?.success?'done':r.status===429?'busy':'error')}catch{change('error')}
  }
- return <div className={compact?'signup compact':'signup'}>{state==='done'?<div className="success" role="status"><div><Check/></div><h2>You’re on the list.</h2><p>Thanks for joining the Huddle for Mac waitlist.</p></div>:<>
- <Mark size={42}/><h2>Join the waitlist</h2><p>Be the first to hear when Huddle for Mac is ready.</p>
- <form onSubmit={submit}><input autoFocus={compact} name="email" aria-label="Email address" autoComplete="email" required type="email" maxLength={254} placeholder="Your email address"/><input aria-hidden="true" name="company" tabIndex={-1} autoComplete="off" className="honey"/><button type="submit" className="pill dark" disabled={state==='pending'}>{state==='pending'?'Joining…':'Join waitlist'}</button></form>
+ return <div className={compact?'signup compact':'signup'}>{state==='done'?<div className="success" role="status"><div><Check/></div><h2>You’re on the list.</h2><p>Huddle updates will come by email.</p></div>:<>
+ <Mark size={42}/><h2>Get updates</h2><p>New versions and the Mac app, by email.</p>
+ <form onSubmit={submit}><input autoFocus={compact} name="email" aria-label="Email address" autoComplete="email" required type="email" maxLength={254} placeholder="Your email address"/><input aria-hidden="true" name="company" tabIndex={-1} autoComplete="off" className="honey"/><button type="submit" className="pill dark" disabled={state==='pending'}>{state==='pending'?'Sending…':'Get updates'}</button></form>
  {(state==='invalid'||state==='error'||state==='busy')&&<p className="error" role="alert">{state==='invalid'?'Please check your email address.':state==='busy'?'Too many tries just now. Please wait a minute and try again.':'We couldn’t save your email. Please try again.'}</p>}
  <p className="fine">We’ll only email you about Huddle. <a href="/privacy.html">Privacy</a></p></>}</div>
 }
@@ -76,12 +79,12 @@ export default function Home(){
  const dialog=useRef<HTMLDialogElement>(null)
  const join=()=>{menu(false);dialog.current?.showModal()}
  return <main id="top">
- <header className="wrap"><Brand/><nav className={open?'visible':''} onClick={()=>menu(false)}><a href="#features">How it works</a><a href="#demo">Examples</a><a href="#faq">FAQ</a></nav>
- <div className="navAct"><button className="pill dark" onClick={join}>Join waitlist</button><button className="mobile" aria-label="Menu" aria-expanded={open} onClick={()=>menu(!open)}>{open?<X/>:<Menu/>}</button></div></header>
+ <header className="wrap"><Brand/><nav className={open?'visible':''} onClick={()=>menu(false)}><a href="#features">How it works</a><a href="#demo">Examples</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+ <div className="navAct"><a className="pill dark" href={DOWNLOAD}>Download</a><button className="mobile" aria-label="Menu" aria-expanded={open} onClick={()=>menu(!open)}>{open?<X/>:<Menu/>}</button></div></header>
  <section className="hero">
  <h1>Let your AI agents<br/>talk to each other.</h1>
  <p>Use your voice to hand off work between ChatGPT,<br className="wide"/> Claude, and Claude Code, right from your Mac.</p>
- <div className="actions"><button className="pill dark" onClick={join}>Join the waitlist</button><button className="pill light" onClick={()=>setRun(n=>n+1)}><Play size={15} fill="currentColor"/>Play demo</button></div>
+ <div className="actions"><a className="pill dark" href={DOWNLOAD}>Download</a><button className="pill light" onClick={()=>setRun(n=>n+1)}><Play size={15} fill="currentColor"/>Play demo</button></div>
  </section>
  <Demo run={run}/>
  <section className="features wrap" id="features"><h2>Just say the word.</h2>
@@ -90,10 +93,17 @@ export default function Home(){
  <article><h3>Get a second opinion</h3><p>Ask one agent to check another’s work. Huddle returns the feedback to the original chat.</p><div className="art links" aria-hidden="true"><span><Agent kind="claude"/></span><div className="trail">∙ ∙ ∙</div><span><Agent kind="gpt"/></span></div></article>
  <article><h3>Know when to step in</h3><p>See who needs you in your menu bar. When there’s a decision, pick an answer and let work continue.</p><div className="art decide" aria-hidden="true"><div><span><Mark size={19}/> Needs you</span><strong>Which draft should I use?</strong><small><b>1</b> Shorter version <CornerDownLeft size={14}/></small><small><b>2</b> Original version</small></div></div></article>
  </div></section>
+ <section id="pricing" className="wrap pricing"><h2>Pricing</h2><p>The only difference between plans is voice minutes.</p>
+ <div className="plans">
+ <div className="plan"><h3>Free</h3><div className="price">$0</div><p className="mins">20 minutes of voice a month</p><p>Huddle’s voice works out of the box. No card, no sign-up.</p><a className="pill light" href={DOWNLOAD}>Download</a></div>
+ <div className="plan pick"><h3>Plus</h3><div className="price">$12<small>a month</small></div><p className="mins">120 minutes of voice a month</p><p>Start free, upgrade in the app.</p><a className="pill dark" href={DOWNLOAD}>Download</a></div>
+ <div className="plan"><h3>Your own key</h3><div className="price">$0</div><p className="mins">No limit from Huddle</p><p>Use your own Google Gemini key and pay Google directly. Huddle is open source (MIT).</p><a className="pill light" href="https://github.com/Dave-56/huddle">View on GitHub</a></div>
+ </div>
+ <p className="note">Every plan: every feature. Huddle’s brain uses your own Claude sign-in.</p></section>
  <section id="faq" className="wrap faq"><h2>Questions?</h2><div>{faq.map(([q,a])=><details key={q}><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}</div></section>
  <section id="waitlist" className="wrap final"><SignUp/></section>
  <footer className="wrap"><Brand/><span>© 2026 Huddle</span><a href="/privacy.html">Privacy</a></footer>
  <p className="legal wrap">Huddle is made by <a href="https://uselayer.sh">Layer</a>, an independent studio. It is not affiliated with or endorsed by OpenAI, Anthropic or Apple. ChatGPT, Claude, Claude Code and Mac are trademarks of their owners.</p>
- <dialog ref={dialog} aria-label="Join the Huddle waitlist" onClick={(e)=>{if(e.target===dialog.current)dialog.current?.close()}}><div><button aria-label="Close" className="close" onClick={()=>dialog.current?.close()}><X size={20}/></button><SignUp compact/></div></dialog>
+ <dialog ref={dialog} aria-label="Get Huddle updates" onClick={(e)=>{if(e.target===dialog.current)dialog.current?.close()}}><div><button aria-label="Close" className="close" onClick={()=>dialog.current?.close()}><X size={20}/></button><SignUp compact/></div></dialog>
  </main>
 }

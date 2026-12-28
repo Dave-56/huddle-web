@@ -83,3 +83,14 @@ h1{font-size:clamp(35px,10.2vw,66px);letter-spacing:-.069em;line-height:1.02}.he
 .signup .fine{font-size:13px;margin-top:14px;color:#77756f}
 .signup .fine a,.legal a{text-decoration:underline;text-underline-offset:3px}
 .legal{font-size:12px;line-height:1.5;color:#8a8882;padding-bottom:34px;margin-top:-14px}
+
+/* pricing */
+.pricing{padding-bottom:clamp(74px,9vw,130px);text-align:center}.pricing>p{font-size:17px;margin-top:14px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;gap:18px;margin-top:38px;text-align:left}
+.plan{display:flex;flex-direction:column;align-items:flex-start;padding:24px;border-radius:26px;background:var(--stone);border:1px solid transparent}
+.plan.pick{background:#fffdfa;border-color:#d9d7d0;box-shadow:0 8px 18px #31220a12}
+.plan h3{font-size:19px}.price{font-size:40px;font-weight:700;letter-spacing:-.06em;line-height:1;margin:14px 0 16px}.price small{font-size:14px;font-weight:400;letter-spacing:-.018em;color:var(--gray);margin-left:6px}
+.plan p{font-size:14px;line-height:1.45;margin-bottom:20px}.plan p.mins{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.plan .pill{height:41px;padding-inline:20px;font-size:15px;margin-top:auto}
+.pricing>p.note{font-size:13px;color:#77756f;margin-top:22px;text-wrap:balance}
+@media(max-width:760px){.pricing{padding-bottom:78px}.pricing h2{font-size:39px}.pricing>p{font-size:16px}.plans{grid-template-columns:minmax(0,340px);gap:15px;margin-top:30px}}
