@@ -76,7 +76,7 @@ export default function Home(){
  const dialog=useRef<HTMLDialogElement>(null)
  const join=()=>{menu(false);dialog.current?.showModal()}
  return <main id="top">
- <header className="wrap"><Brand/><nav className={open?'visible':''} onClick={()=>menu(false)}><a href="#features">How it works</a><a href="#demo">Examples</a><a href="#faq">FAQ</a></nav>
+ <header className="wrap"><Brand/><nav className={open?'visible':''} onClick={()=>menu(false)}><a href="#features">How it works</a><a href="#demo">Examples</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
  <div className="navAct"><button className="pill dark" onClick={join}>Join waitlist</button><button className="mobile" aria-label="Menu" aria-expanded={open} onClick={()=>menu(!open)}>{open?<X/>:<Menu/>}</button></div></header>
  <section className="hero">
  <h1>Let your AI agents<br/>talk to each other.</h1>
@@ -90,6 +90,13 @@ export default function Home(){
  <article><h3>Get a second opinion</h3><p>Ask one agent to check another’s work. Huddle returns the feedback to the original chat.</p><div className="art links" aria-hidden="true"><span><Agent kind="claude"/></span><div className="trail">∙ ∙ ∙</div><span><Agent kind="gpt"/></span></div></article>
  <article><h3>Know when to step in</h3><p>See who needs you in your menu bar. When there’s a decision, pick an answer and let work continue.</p><div className="art decide" aria-hidden="true"><div><span><Mark size={19}/> Needs you</span><strong>Which draft should I use?</strong><small><b>1</b> Shorter version <CornerDownLeft size={14}/></small><small><b>2</b> Original version</small></div></div></article>
  </div></section>
+ <section id="pricing" className="wrap pricing"><h2>Pricing</h2><p>The only difference between plans is voice minutes.</p>
+ <div className="plans">
+ <div className="plan"><h3>Free</h3><div className="price">$0</div><p className="mins">20 minutes of voice a month</p><p>Huddle’s voice works out of the box. No card, no sign-up.</p><button className="pill light" onClick={join}>Join the waitlist</button></div>
+ <div className="plan pick"><h3>Plus</h3><div className="price">$12<small>a month</small></div><p className="mins">120 minutes of voice a month</p><p>Start free, upgrade in the app.</p><button className="pill dark" onClick={join}>Join the waitlist</button></div>
+ <div className="plan"><h3>Your own key</h3><div className="price">$0</div><p className="mins">No limit from Huddle</p><p>Use your own Google Gemini key and pay Google directly. Huddle is open source (MIT).</p><a className="pill light" href="https://github.com/Dave-56/huddle">View on GitHub</a></div>
+ </div>
+ <p className="note">Every plan: every feature. Huddle’s brain uses your own Claude sign-in.</p></section>
  <section id="faq" className="wrap faq"><h2>Questions?</h2><div>{faq.map(([q,a])=><details key={q}><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}</div></section>
  <section id="waitlist" className="wrap final"><SignUp/></section>
  <footer className="wrap"><Brand/><span>© 2026 Huddle</span><a href="/privacy.html">Privacy</a></footer>
