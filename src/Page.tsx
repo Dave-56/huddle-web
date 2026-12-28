@@ -1,9 +1,13 @@
 import {useEffect,useRef,useState} from 'react'
-import {Play,Pause,Plus,X,Wifi,Search,Mic,Check,RotateCcw,Menu,Option,CornerDownLeft,MessageCircle,MessagesSquare,Terminal} from 'lucide-react'
+import {Play,Pause,Plus,X,Copy,Wifi,Search,Mic,Check,RotateCcw,Menu,Option,CornerDownLeft,MessageCircle,MessagesSquare,Terminal} from 'lucide-react'
 
-// Where "Download" goes. There is no packaged app to download yet, so it is the install steps on GitHub;
-// when a release with the .dmg exists, point this at https://github.com/Dave-56/huddle/releases/latest
-const DOWNLOAD='https://github.com/Dave-56/huddle#install'
+// Huddle is open source and installs from its GitHub repo: "Install" goes to the Install section of this page, which
+// has the sentence to tell an agent and the one command. There is no packaged app to download yet; when a release
+// with the .dmg exists, a Download button can point at https://github.com/Dave-56/huddle/releases/latest
+const INSTALL='#install'
+const REPO='https://github.com/Dave-56/huddle'
+const SAY='Install Huddle from github.com/Dave-56/huddle and get it working.'
+const COMMAND='curl -fsSL https://raw.githubusercontent.com/Dave-56/huddle/main/install.sh | sh'
 // Waitlist signups go straight from the browser to a Loops form (no server code).
 // Set VITE_LOOPS_FORM_ID in .env.local and in the Vercel project settings.
 const LOOPS_FORM_ID=(import.meta.env.VITE_LOOPS_FORM_ID as string|undefined)?.trim()||''
@@ -54,6 +58,12 @@ const faq=[
  ["How do I talk to Huddle?","Hold the Option (⌥) key, say what you need, then release it. Try “Ask my Checkout session in Claude Code how the tests went.” Huddle finds the session and brings the answer back."],
  ["Where do my messages go?","Huddle stores messages on your Mac. Claude interprets your spoken request, and Huddle passes the request and relevant context to the agents involved. Each provider’s own data policies apply."],
  ["Can I use Huddle on my phone?","Huddle currently runs on one Mac for one person. Phone access is an idea we’re exploring."]]
+// One line to copy: click anywhere on it. The tick shows for a moment.
+function CopyLine({label,text}:{label:string,text:string}){
+ const [done,set]=useState(false)
+ const copy=()=>{navigator.clipboard?.writeText(text).then(()=>{set(true);setTimeout(()=>set(false),1600)}).catch(()=>{})}
+ return <div className="copy"><small>{label}</small><button type="button" onClick={copy} title="Copy" aria-label={'Copy: '+text}><code>{text}</code>{done?<Check size={17}/>:<Copy size={17}/>}</button></div>
+}
 function SignUp({compact=false}:{compact?:boolean}){
  const [state,change]=useState('idle')
  async function submit(e:React.FormEvent<HTMLFormElement>){
@@ -69,7 +79,7 @@ function SignUp({compact=false}:{compact?:boolean}){
   change(r.ok&&j?.success?'done':r.status===429?'busy':'error')}catch{change('error')}
  }
  return <div className={compact?'signup compact':'signup'}>{state==='done'?<div className="success" role="status"><div><Check/></div><h2>You’re on the list.</h2><p>Huddle updates will come by email.</p></div>:<>
- <Mark size={42}/><h2>Get updates</h2><p>New versions and the Mac app, by email.</p>
+ <Mark size={42}/><h2>Get updates</h2><p>New versions, by email.</p>
  <form onSubmit={submit}><input autoFocus={compact} name="email" aria-label="Email address" autoComplete="email" required type="email" maxLength={254} placeholder="Your email address"/><input aria-hidden="true" name="company" tabIndex={-1} autoComplete="off" className="honey"/><button type="submit" className="pill dark" disabled={state==='pending'}>{state==='pending'?'Sending…':'Get updates'}</button></form>
  {(state==='invalid'||state==='error'||state==='busy')&&<p className="error" role="alert">{state==='invalid'?'Please check your email address.':state==='busy'?'Too many tries just now. Please wait a minute and try again.':'We couldn’t save your email. Please try again.'}</p>}
  <p className="fine">We’ll only email you about Huddle. <a href="/privacy.html">Privacy</a></p></>}</div>
@@ -80,11 +90,12 @@ export default function Home(){
  const join=()=>{menu(false);dialog.current?.showModal()}
  return <main id="top">
  <header className="wrap"><Brand/><nav className={open?'visible':''} onClick={()=>menu(false)}><a href="#features">How it works</a><a href="#demo">Examples</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
- <div className="navAct"><a className="pill dark" href={DOWNLOAD}>Download</a><button className="mobile" aria-label="Menu" aria-expanded={open} onClick={()=>menu(!open)}>{open?<X/>:<Menu/>}</button></div></header>
+ <div className="navAct"><a className="pill dark" href={INSTALL}>Install</a><button className="mobile" aria-label="Menu" aria-expanded={open} onClick={()=>menu(!open)}>{open?<X/>:<Menu/>}</button></div></header>
  <section className="hero">
  <h1>Let your AI agents<br/>talk to each other.</h1>
  <p>Use your voice to hand off work between ChatGPT,<br className="wide"/> Claude, and Claude Code, right from your Mac.</p>
- <div className="actions"><a className="pill dark" href={DOWNLOAD}>Download</a><button className="pill light" onClick={()=>setRun(n=>n+1)}><Play size={15} fill="currentColor"/>Play demo</button></div>
+ <div className="actions"><a className="pill dark" href={INSTALL}>Install</a><button className="pill light" onClick={()=>setRun(n=>n+1)}><Play size={15} fill="currentColor"/>Play demo</button></div>
+ <p className="oss">Open source (MIT) · <a href={REPO}>View on GitHub</a></p>
  </section>
  <Demo run={run}/>
  <section className="features wrap" id="features"><h2>Just say the word.</h2>
@@ -95,11 +106,14 @@ export default function Home(){
  </div></section>
  <section id="pricing" className="wrap pricing"><h2>Pricing</h2><p>The only difference between plans is voice minutes.</p>
  <div className="plans">
- <div className="plan"><h3>Free</h3><div className="price">$0</div><p className="mins">20 minutes of voice a month</p><p>Huddle’s voice works out of the box. No card, no sign-up.</p><a className="pill light" href={DOWNLOAD}>Download</a></div>
- <div className="plan pick"><h3>Plus</h3><div className="price">$12<small>a month</small></div><p className="mins">120 minutes of voice a month</p><p>Start free, upgrade in the app.</p><a className="pill dark" href={DOWNLOAD}>Download</a></div>
+ <div className="plan"><h3>Free</h3><div className="price">$0</div><p className="mins">20 minutes of voice a month</p><p>Huddle’s voice works out of the box. No card, no sign-up.</p><a className="pill light" href={INSTALL}>Install</a></div>
+ <div className="plan pick"><h3>Plus</h3><div className="price">$12<small>a month</small></div><p className="mins">120 minutes of voice a month</p><p>Start free, upgrade in the app.</p><a className="pill dark" href={INSTALL}>Install</a></div>
  <div className="plan"><h3>Your own key</h3><div className="price">$0</div><p className="mins">No limit from Huddle</p><p>Use your own Google Gemini key and pay Google directly. Huddle is open source (MIT).</p><a className="pill light" href="https://github.com/Dave-56/huddle">View on GitHub</a></div>
  </div>
  <p className="note">Every plan: every feature. Huddle’s brain uses your own Claude sign-in.</p></section>
+ <section id="install" className="wrap install"><h2>Install</h2><p>Huddle is open source. Ask your agent to install it, or run one command.</p>
+ <div className="copies"><CopyLine label="Tell Claude Code, Codex or Grok" text={SAY}/><CopyLine label="Or run this in Terminal" text={COMMAND}/></div>
+ <p className="note">Needs a Mac, Node 22 or newer, and Claude Code signed in. <a href={REPO+'#install'}>Every step on GitHub</a></p></section>
  <section id="faq" className="wrap faq"><h2>Questions?</h2><div>{faq.map(([q,a])=><details key={q}><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}</div></section>
  <section id="waitlist" className="wrap final"><SignUp/></section>
  <footer className="wrap"><Brand/><span>© 2026 Huddle</span><a href="/privacy.html">Privacy</a></footer>
