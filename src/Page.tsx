@@ -1,6 +1,9 @@
 import {useEffect,useRef,useState} from 'react'
 import {Play,Pause,Plus,X,Wifi,Search,Mic,Check,RotateCcw,Menu,Option,CornerDownLeft,MessageCircle,MessagesSquare,Terminal} from 'lucide-react'
 
+// Where "Download" goes. There is no packaged app to download yet, so it is the install steps on GitHub;
+// when a release with the .dmg exists, point this at https://github.com/Dave-56/huddle/releases/latest
+const DOWNLOAD='https://github.com/Dave-56/huddle#install'
 // Waitlist signups go straight from the browser to a Loops form (no server code).
 // Set VITE_LOOPS_FORM_ID in .env.local and in the Vercel project settings.
 const LOOPS_FORM_ID=(import.meta.env.VITE_LOOPS_FORM_ID as string|undefined)?.trim()||''
@@ -77,11 +80,11 @@ export default function Home(){
  const join=()=>{menu(false);dialog.current?.showModal()}
  return <main id="top">
  <header className="wrap"><Brand/><nav className={open?'visible':''} onClick={()=>menu(false)}><a href="#features">How it works</a><a href="#demo">Examples</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
- <div className="navAct"><button className="pill dark" onClick={join}>Join waitlist</button><button className="mobile" aria-label="Menu" aria-expanded={open} onClick={()=>menu(!open)}>{open?<X/>:<Menu/>}</button></div></header>
+ <div className="navAct"><a className="pill dark" href={DOWNLOAD}>Download</a><button className="mobile" aria-label="Menu" aria-expanded={open} onClick={()=>menu(!open)}>{open?<X/>:<Menu/>}</button></div></header>
  <section className="hero">
  <h1>Let your AI agents<br/>talk to each other.</h1>
  <p>Use your voice to hand off work between ChatGPT,<br className="wide"/> Claude, and Claude Code, right from your Mac.</p>
- <div className="actions"><button className="pill dark" onClick={join}>Join the waitlist</button><button className="pill light" onClick={()=>setRun(n=>n+1)}><Play size={15} fill="currentColor"/>Play demo</button></div>
+ <div className="actions"><a className="pill dark" href={DOWNLOAD}>Download</a><button className="pill light" onClick={()=>setRun(n=>n+1)}><Play size={15} fill="currentColor"/>Play demo</button></div>
  </section>
  <Demo run={run}/>
  <section className="features wrap" id="features"><h2>Just say the word.</h2>
@@ -92,8 +95,8 @@ export default function Home(){
  </div></section>
  <section id="pricing" className="wrap pricing"><h2>Pricing</h2><p>The only difference between plans is voice minutes.</p>
  <div className="plans">
- <div className="plan"><h3>Free</h3><div className="price">$0</div><p className="mins">20 minutes of voice a month</p><p>Huddle’s voice works out of the box. No card, no sign-up.</p><button className="pill light" onClick={join}>Join the waitlist</button></div>
- <div className="plan pick"><h3>Plus</h3><div className="price">$12<small>a month</small></div><p className="mins">120 minutes of voice a month</p><p>Start free, upgrade in the app.</p><button className="pill dark" onClick={join}>Join the waitlist</button></div>
+ <div className="plan"><h3>Free</h3><div className="price">$0</div><p className="mins">20 minutes of voice a month</p><p>Huddle’s voice works out of the box. No card, no sign-up.</p><a className="pill light" href={DOWNLOAD}>Download</a></div>
+ <div className="plan pick"><h3>Plus</h3><div className="price">$12<small>a month</small></div><p className="mins">120 minutes of voice a month</p><p>Start free, upgrade in the app.</p><a className="pill dark" href={DOWNLOAD}>Download</a></div>
  <div className="plan"><h3>Your own key</h3><div className="price">$0</div><p className="mins">No limit from Huddle</p><p>Use your own Google Gemini key and pay Google directly. Huddle is open source (MIT).</p><a className="pill light" href="https://github.com/Dave-56/huddle">View on GitHub</a></div>
  </div>
  <p className="note">Every plan: every feature. Huddle’s brain uses your own Claude sign-in.</p></section>
