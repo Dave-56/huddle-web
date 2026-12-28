@@ -68,9 +68,9 @@ function SignUp({compact=false}:{compact?:boolean}){
   const j=await r.json().catch(()=>null) as {success?:boolean}|null
   change(r.ok&&j?.success?'done':r.status===429?'busy':'error')}catch{change('error')}
  }
- return <div className={compact?'signup compact':'signup'}>{state==='done'?<div className="success" role="status"><div><Check/></div><h2>You’re on the list.</h2><p>Thanks for joining the Huddle for Mac waitlist.</p></div>:<>
- <Mark size={42}/><h2>Join the waitlist</h2><p>Be the first to hear when Huddle for Mac is ready.</p>
- <form onSubmit={submit}><input autoFocus={compact} name="email" aria-label="Email address" autoComplete="email" required type="email" maxLength={254} placeholder="Your email address"/><input aria-hidden="true" name="company" tabIndex={-1} autoComplete="off" className="honey"/><button type="submit" className="pill dark" disabled={state==='pending'}>{state==='pending'?'Joining…':'Join waitlist'}</button></form>
+ return <div className={compact?'signup compact':'signup'}>{state==='done'?<div className="success" role="status"><div><Check/></div><h2>You’re on the list.</h2><p>Huddle updates will come by email.</p></div>:<>
+ <Mark size={42}/><h2>Get updates</h2><p>New versions and the Mac app, by email.</p>
+ <form onSubmit={submit}><input autoFocus={compact} name="email" aria-label="Email address" autoComplete="email" required type="email" maxLength={254} placeholder="Your email address"/><input aria-hidden="true" name="company" tabIndex={-1} autoComplete="off" className="honey"/><button type="submit" className="pill dark" disabled={state==='pending'}>{state==='pending'?'Sending…':'Get updates'}</button></form>
  {(state==='invalid'||state==='error'||state==='busy')&&<p className="error" role="alert">{state==='invalid'?'Please check your email address.':state==='busy'?'Too many tries just now. Please wait a minute and try again.':'We couldn’t save your email. Please try again.'}</p>}
  <p className="fine">We’ll only email you about Huddle. <a href="/privacy.html">Privacy</a></p></>}</div>
 }
@@ -104,6 +104,6 @@ export default function Home(){
  <section id="waitlist" className="wrap final"><SignUp/></section>
  <footer className="wrap"><Brand/><span>© 2026 Huddle</span><a href="/privacy.html">Privacy</a></footer>
  <p className="legal wrap">Huddle is made by <a href="https://uselayer.sh">Layer</a>, an independent studio. It is not affiliated with or endorsed by OpenAI, Anthropic or Apple. ChatGPT, Claude, Claude Code and Mac are trademarks of their owners.</p>
- <dialog ref={dialog} aria-label="Join the Huddle waitlist" onClick={(e)=>{if(e.target===dialog.current)dialog.current?.close()}}><div><button aria-label="Close" className="close" onClick={()=>dialog.current?.close()}><X size={20}/></button><SignUp compact/></div></dialog>
+ <dialog ref={dialog} aria-label="Get Huddle updates" onClick={(e)=>{if(e.target===dialog.current)dialog.current?.close()}}><div><button aria-label="Close" className="close" onClick={()=>dialog.current?.close()}><X size={20}/></button><SignUp compact/></div></dialog>
  </main>
 }
